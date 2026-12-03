@@ -1,0 +1,63 @@
+#question 1
+import threading 
+import time
+
+def studying():
+    print("Studying Python")
+    time.sleep(2)
+    print("Studying completed")
+
+def exercising():
+    print("Doing Exercise")
+    time.sleep(2)
+    print("Exercise completed")
+
+def playing():
+    print("Playing Cricket")
+    time.sleep(2)
+    print("Playing completed")
+    
+t1 = threading.Thread(target=studying)
+t2 = threading.Thread(target=exercising)
+t3 = threading.Thread(target=playing)
+
+t1.start()
+t2.start()
+t3.start()
+
+t1.join()
+t2.join()
+t3.join()
+
+print("All activities completed")
+
+
+
+
+#question 2
+
+import threading
+import time
+
+def download_file(filename):
+    print(filename, "Downloading started")
+    time.sleep(2)
+    print(filename, "Downloading completed")
+    
+t1 = threading.Thread(target=download_file, args=("File1.pdf",))
+t2 = threading.Thread(target=download_file, args=("File2.jpg",))
+t3 = threading.Thread(target=download_file, args=("File3.mp4",))
+
+t1.start()
+t2.start()
+t3.start()
+
+t1.join()
+t2.join()
+t3.join()
+
+print("All files downloaded successfully")
+
+
+
+
