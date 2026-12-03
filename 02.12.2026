@@ -1,0 +1,80 @@
+employees = []
+
+while True:
+    print("\n===== EMPLOYEE MANAGEMENT SYSTEM =====")
+    print("1. Add Employee")
+    print("2. View Employees")
+    print("3. Update Employee")
+    print("4. Delete Employee")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    # CREATE
+    if choice == 1:
+        emp_id = int(input("Enter Employee ID: "))
+        emp_name = input("Enter Employee Name: ")
+        emp_age = int(input("Enter Employee Age: "))
+        emp_department = input("Enter Department: ")
+        emp_salary = float(input("Enter Salary: "))
+
+        employee = {
+            "ID": emp_id,
+            "Name": emp_name,
+            "Age": emp_age,
+            "Department": emp_department,
+            "Salary": emp_salary
+        }
+
+        employees.append(employee)
+        print("Employee added successfully!")
+
+    # READ
+    elif choice == 2:
+        if len(employees) == 0:
+            print("No employee records found.")
+        else:
+            print("\n----- Employee Details -----")
+            for emp in employees:
+                print("Employee ID:", emp["ID"])
+                print("Name:", emp["Name"])
+                print("Age:", emp["Age"])
+                print("Department:", emp["Department"])
+                print("Salary:", emp["Salary"])
+                print("-------------------------")
+
+    # UPDATE
+    elif choice == 3:
+        emp_id = int(input("Enter Employee ID to update: "))
+
+        for emp in employees:
+            if emp["ID"] == emp_id:
+                emp["Name"] = input("Enter New Name: ")
+                emp["Age"] = int(input("Enter New Age: "))
+                emp["Department"] = input("Enter New Department: ")
+                emp["Salary"] = float(input("Enter New Salary: "))
+
+                print("Employee updated successfully!")
+                break
+        else:
+            print("Employee not found.")
+
+    # DELETE
+    elif choice == 4:
+        emp_id = int(input("Enter Employee ID to delete: "))
+
+        for emp in employees:
+            if emp["ID"] == emp_id:
+                employees.remove(emp)
+                print("Employee deleted successfully!")
+                break
+        else:
+            print("Employee not found.")
+
+    # EXIT
+    elif choice == 5:
+        print("Thank you!")
+        break
+        
+    else:
+        print("Invalid choice! Please try again.")
